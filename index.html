@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouHacking · fedora dark</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ------------- BASE: negro absoluto, verde oscuro pero con un toque de brillo (sin exagerar) ------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+        }
+
+        body {
+            background: #000000;               /* fondo negro mate */
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            color: #9ab89a;                    /* verde base ligeramente más claro que antes, pero aún sobrio */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ------------- HEADER: más oscuridad, verde con un punto de brillo ------------- */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            background: #0a0a0a;
+            padding: 0.8rem 2.8rem;
+            border-radius: 40px;
+            border: 1px solid #2b8142;           /* verde más intenso pero oscuro, con un destello */
+            box-shadow: 0 0 4px #1d9f4a;           /* brillo mínimo, solo para que resalte un poco */
+        }
+
+        .logo-fedora {
+            font-size: 2.8rem;
+            color: #2f9f4f;                       /* verde oscuro con un poco de brillo */
+            filter: drop-shadow(0 0 2px #1f9f4a);  /* sombra muy sutil */
+            display: flex;
+            gap: 5px;
+        }
+
+        .title-glow {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #8fd98f;                       /* un poco más vivo, pero contenido */
+            border-right: 1px solid #1f8a4a;
+            padding-right: 18px;
+            text-shadow: 0 0 3px #1f8f4a;          /* toque de brillo sin ser neón */
+        }
+
+        .subhead {
+            background: transparent;
+            color: #5faf7a;
+            padding: 0.3rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid #1f8742;
+            font-size: 0.9rem;
+        }
+        .subhead i {
+            color: #4faf6f;
+            margin: 0 3px;
+        }
+
+        /* ------------- BUSCADOR con verde oscuro + brillo mínimo ------------- */
+        .filter-section {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 0 2.5rem 0;
+        }
+
+        .search-box {
+            display: flex;
+            background: #0a0a0a;
+            border: 1px solid #1f8f42;           /* verde más vivo */
+            border-radius: 50px;
+            padding: 0.1rem 0.1rem 0.1rem 1.8rem;
+            align-items: center;
+            box-shadow: 0 0 5px #1a9f4a;          /* pequeño brillo alrededor */
+        }
+
+        .search-box i {
+            color: #3faf5f;
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #b0e0b0;
+            font-size: 1.1rem;
+            padding: 0.7rem 0;
+            font-family: inherit;
+        }
+        .search-box input::placeholder {
+            color: #3a784a;
+            font-style: normal;
+        }
+
+        .search-box button {
+            background: #1a482a;
+            border: none;
+            color: #c0f0c0;
+            font-weight: 500;
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #2f9f4f;
+        }
+        .search-box button:hover {
+            background: #1f6a37;
+            color: #ffffff;
+            border-color: #4fcf7f;
+        }
+
+        /* ------------- TARJETAS: verdes más oscuros pero con un punto de brillo ------------- */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            width: 100%;
+            max-width: 1400px;
+            margin: 1rem 0 3rem;
+        }
+
+        .card {
+            background: #0c0c0c;
+            border: 1px solid #1f9742;            /* verde más vivo que antes */
+            border-radius: 24px;
+            padding: 1.6rem 1.4rem 1.6rem;
+            transition: 0.1s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 5px #1a9f4a;           /* brillo contenido */
+        }
+
+        .card:hover {
+            border-color: #4fcf7f;
+            background: #111811;
+            box-shadow: 0 0 8px #2faf5f;
+        }
+
+        .card-icon {
+            font-size: 2.3rem;
+            color: #3faf5f;                        /* verde más vivo pero oscuro */
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 2px #1f9f4a);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #b0f0b0;
+            border-left: 3px solid #1f9742;
+            padding-left: 12px;
+            margin-bottom: 0.6rem;
+        }
+
+        .repo-link {
+            font-size: 0.85rem;
+            background: #141f14;
+            color: #8fd98f;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            border: 1px solid #1f9742;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            width: fit-content;
+            margin: 0.3rem 0;
+        }
+        .repo-link i {
+            color: #4fcf7f;
+        }
+
+        .short-desc {
+            color: #a0d0a0;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            margin: 0.5rem 0 0.8rem;
+            flex: 1;
+        }
+
+        .command-badge {
+            background: #0e170e;
+            border-radius: 20px;
+            padding: 0.2rem 1rem;
+            border: 1px solid #1f9742;
+            color: #8fd98f;
+            width: fit-content;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ------------- MODAL: verde oscuro con pequeño brillo (justo lo necesario) ------------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.96);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.15s;
+        }
+        .modal-overlay.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #0a0f0a;
+            border: 1px solid #1f9f4a;
+            border-radius: 32px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem 2.2rem;
+            color: #b0d8b0;
+            box-shadow: 0 0 12px #1a9f4a;           /* brillo en el borde, pero controlado */
+            scrollbar-width: thin;
+            scrollbar-color: #2faf5f #0f130f;
+        }
+        .modal-content::-webkit-scrollbar {
+            width: 5px;
+        }
+        .modal-content::-webkit-scrollbar-track {
+            background: #0f130f;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #2faf5f;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 18px; right: 22px;
+            font-size: 2.4rem;
+            color: #2faf5f;
+            cursor: pointer;
+            transition: 0.1s;
+            line-height: 1;
+            background: transparent;
+            border: none;
+        }
+        .close-modal:hover {
+            color: #7fdf9f;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-bottom: 1px solid #1f9f4a;
+            padding-bottom: 1rem;
+            margin-bottom: 1.8rem;
+        }
+        .modal-header i {
+            font-size: 2.8rem;
+            color: #3faf5f;
+        }
+        .modal-header h2 {
+            font-size: 2.2rem;
+            font-weight: 450;
+            color: #b0f0b0;
+            letter-spacing: -0.3px;
+            text-shadow: 0 0 2px #1f9f4a;
+        }
+
+        .modal-github-link {
+            background: #121b12;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid #1f9f4a;
+            margin: 1.5rem 0;
+            word-break: break-all;
+            box-shadow: 0 0 5px #1a9f4a;
+        }
+        .modal-github-link i {
+            font-size: 2rem;
+            color: #3faf5f;
+        }
+        .modal-github-link a {
+            color: #a8e0b0;
+            text-decoration: none;
+            border-bottom: 1px dotted #2f9f4f;
+        }
+        .modal-github-link a:hover {
+            color: #ffffff;
+        }
+
+        .command-section {
+            background: #0f180f;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border-left: 6px solid #2faf5f;
+            margin: 1.8rem 0;
+            box-shadow: 0 0 6px #1f9f4a inset;
+        }
+        .command-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #9fdfaf;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+        }
+        .command-section pre {
+            background: #0b130b;
+            padding: 1.2rem;
+            border-radius: 16px;
+            border: 1px solid #1f9f4a;
+            color: #b0f0b0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .extra-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+        .extra-options .opt-btn {
+            background: #121b12;
+            border: 1px solid #1f9f4a;
+            color: #9fdfaf;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.1s;
+            cursor: pointer;
+            font-size: 0.95rem;
+            box-shadow: 0 0 3px #1f9f4a;
+        }
+        .extra-options .opt-btn:hover {
+            background: #1f3427;
+            border-color: #4fcf7f;
+            color: #ffffff;
+            box-shadow: 0 0 8px #2faf5f;
+        }
+
+        footer {
+            margin-top: 4rem;
+            color: #3a8a5a;
+            font-size: 0.85rem;
+            border-top: 1px solid #1a6a2a;
+            padding-top: 1.5rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .no-result {
+            font-size: 1.6rem;
+            color: #2faf5f;
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            border: 1px dashed #1f8f42;
+            border-radius: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-fedora">
+            <i class="fas fa-hat-cowboy"></i>
+            <i class="fas fa-terminal"></i>
+        </div>
+        <h1 class="title-glow">YouHacking Tools</h1>
+        <div class="subhead">
+            <i class="fas fa-shield"></i> fedora / dark <i class="fas fa-code"></i>
+        </div>
+    </div>
+
+    <div class="filter-section">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="filtro (nmap, hydra...)" value="">
+            <button id="searchBtn">filtrar</button>
+        </div>
+    </div>
+
+    <div id="toolsContainer" class="tools-grid"></div>
+
+    <!-- modal con verde oscuro + brillo suave -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content" id="modalContent">
+            <span class="close-modal" id="closeModalBtn">&times;</span>
+            <div id="modalDynamic"></div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-hat-cowboy"></i> YouHacking · verde oscuro con brillo
+    </footer>
+
+    <script>
+        (function(){
+            const tools = [
+                {
+                    id: 1,
+                    name: "Nmap",
+                    icon: "fa-solid fa-network-wired",
+                    github: "https://github.com/nmap/nmap",
+                    description: "Escáner de puertos, detección de servicios. Clásico.",
+                    commands: "nmap -sV -sC -O 10.10.10.0/24\nnmap -p- --min-rate 2000 192.168.1.1\nnmap --script vuln target.com",
+                    extra: "scripts NSE básicos en /usr/share/nmap/scripts"
+                },
+                {
+                    id: 2,
+                    name: "sqlmap",
+                    icon: "fa-solid fa-database",
+                    github: "https://github.com/sqlmapproject/sqlmap",
+                    description: "Inyección SQL automática. Robo de bases de datos.",
+                    commands: "sqlmap -u 'http://target.com/page?id=1' --dbs\nsqlmap -u 'http://target.com/page?id=1' -D users --tables\nsqlmap -r request.txt --os-shell",
+                    extra: "tamper: space2comment, between (evasión básica)"
+                },
+                {
+                    id: 3,
+                    name: "Metasploit",
+                    icon: "fa-solid fa-bug",
+                    github: "https://github.com/rapid7/metasploit-framework",
+                    description: "Framework de exploits y payloads.",
+                    commands: "msfconsole\nsearch eternalblue\nuse exploit/windows/smb/ms17_010_eternalblue\nset RHOST 10.10.10.20\nexploit",
+                    extra: "meterpreter: sysinfo, hashdump, getsystem"
+                },
+                {
+                    id: 4,
+                    name: "Hydra",
+                    icon: "fa-solid fa-key",
+                    github: "https://github.com/vanhauser-thc/thc-hydra",
+                    description: "Fuerza bruta a servicios (SSH, FTP, HTTP).",
+                    commands: "hydra -l root -P passwords.txt ssh://10.10.10.100\nhydra -L users.txt -p 123456 ftp://target\nhydra -C creds.txt http-post-form '/login:user=^USER^&pass=^PASS^:F=bad'",
+                    extra: "ajusta -t hasta 64 para más velocidad"
+                },
+                {
+                    id: 5,
+                    name: "John The Ripper",
+                    icon: "fa-solid fa-lock-open",
+                    github: "https://github.com/openwall/john",
+                    description: "Cracker de hashes de contraseñas.",
+                    commands: "john --wordlist=rockyou.txt hash.txt\njohn --format=nt hash.txt --show\njohn --incremental hash.txt",
+                    extra: "modo single con --single"
+                },
+                {
+                    id: 6,
+                    name: "Burp Suite",
+                    icon: "fa-solid fa-wifi",
+                    github: "https://github.com/PortSwigger/burp-extensions-montoya",
+                    description: "Proxy de intercepción para pruebas web.",
+                    commands: "java -jar burpsuite_community.jar\nproxy en 127.0.0.1:8080\ninstalar certificado",
+                    extra: "active scan, intruder, repeater"
+                }
+            ];
+
+            const container = document.getElementById('toolsContainer');
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalDynamic = document.getElementById('modalDynamic');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            function renderCards(filter = '') {
+                const term = filter.trim().toLowerCase();
+                const filtered = term === '' ? tools : tools.filter(t => 
+                    t.name.toLowerCase().includes(term) || 
+                    t.description.toLowerCase().includes(term) ||
+                    t.github.toLowerCase().includes(term)
+                );
+
+                if (!filtered.length) {
+                    container.innerHTML = `<div class="no-result"><i class="fa-regular fa-circle"></i>  sin coincidencias  <i class="fa-regular fa-circle"></i></div>`;
+                    return;
+                }
+
+                let html = '';
+                filtered.forEach(t => {
+                    html += `
+                        <div class="card" data-id="${t.id}">
+                            <div class="card-icon"><i class="fas ${t.icon}"></i></div>
+                            <h3>${t.name}</h3>
+                            <div class="repo-link"><i class="fab fa-github"></i> ${t.github.replace('https://github.com/', '')}</div>
+                            <div class="short-desc">${t.description}</div>
+                            <div class="command-badge"><i class="fa-solid fa-terminal"></i> comandos</div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+
+                document.querySelectorAll('.card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const id = parseInt(card.dataset.id);
+                        const tool = tools.find(t => t.id === id);
+                        if (tool) openModal(tool);
+                    });
+                });
+            }
+
+            function openModal(tool) {
+                modalDynamic.innerHTML = `
+                    <div class="modal-header">
+                        <i class="fas ${tool.icon}"></i>
+                        <h2>${tool.name}</h2>
+                    </div>
+                    <div class="modal-github-link">
+                        <i class="fab fa-github"></i>
+                        <span><strong>repo:</strong> <a href="${tool.github}" target="_blank">${tool.github}</a></span>
+                    </div>
+                    <p style="background:#0f180f; padding:1rem; border-radius:24px; border:1px solid #1f9f4a;"><i class="fa-regular fa-message"></i> ${tool.description}</p>
+
+                    <div class="command-section">
+                        <h3><i class="fa-solid fa-code"></i> comandos</h3>
+                        <pre>${tool.commands}</pre>
+                    </div>
+                    <div style="background:#0f170f; border-radius:16px; padding:1rem; border:1px solid #1f9f4a; margin-top:1.5rem;">
+                        <i class="fa-solid fa-cog" style="color:#3faf5f;"></i> <strong style="color:#9fdfaf;">extra:</strong> ${tool.extra}
+                    </div>
+                    <div class="extra-options">
+                        <div class="opt-btn" id="copyCommands"><i class="fa-regular fa-copy"></i> copiar comandos</div>
+                        <div class="opt-btn" id="openGithub"><i class="fab fa-github-alt"></i> github</div>
+                        <div class="opt-btn" id="quickExample"><i class="fa-solid fa-bolt"></i> ejemplo</div>
+                    </div>
+                `;
+                modalOverlay.classList.add('show');
+
+                const copyBtn = document.getElementById('copyCommands');
+                if (copyBtn) copyBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(tool.commands).then(() => alert('comandos copiados'));
+                });
+                const githubBtn = document.getElementById('openGithub');
+                if (githubBtn) githubBtn.addEventListener('click', () => window.open(tool.github, '_blank'));
+                const exampleBtn = document.getElementById('quickExample');
+                if (exampleBtn) exampleBtn.addEventListener('click', () => {
+                    alert(`ejemplo: ${tool.commands.split('\n')[0]}`);
+                });
+            }
+
+            closeModalBtn.addEventListener('click', () => modalOverlay.classList.remove('show'));
+            modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('show'); });
+
+            function applyFilter() { renderCards(searchInput.value); }
+            searchBtn.addEventListener('click', applyFilter);
+            searchInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') applyFilter(); });
+
+            renderCards();
+        })();
+    </script>
+</body>
+</html>
